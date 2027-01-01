@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Последняя зима</title>
+<meta name="description" content="Новогодний хоррор для одного, двоих или троих. Бесплатно, для Windows.">
+<meta property="og:title" content="Последняя зима">
+<meta property="og:description" content="Новогодний хоррор для одного, двоих или троих. Бесплатно, для Windows.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307090d'/%3E%3Cpath d='M16 5c5 6 7 9 7 14a7 7 0 0 1-14 0c0-5 2-8 7-14z' fill='%23f5a152'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#07090d;--ivory:#ffedcc;--ember:#f5a152;--snow:#c3cdec;--ink:#141a33}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ivory);font:18px/1.55 Spectral,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font-size:23px;line-height:1.2}
+p{margin:0}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:4px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;padding:48px max(5vw,16px);background:var(--night) url(img/hero.jpg) 70% center/cover}
+.hero div{max-width:420px}
+h1{font-size:clamp(44px,5.2vw,68px)}
+.hero p{margin:20px 0 32px;font-size:20px}
+.get{display:inline-block;background:var(--ember);color:#1d0f04;text-decoration:none;font-size:22px;font-weight:500;line-height:1.2;padding:17px 30px}
+.get:hover{background:var(--ivory)}
+.hero small{display:block;margin-top:14px;font-size:16px}
+
+.letter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+blockquote{margin:0;background:#cfc09a;color:#1c150c;padding:36px 32px 44px;font-style:italic;font-size:22px;line-height:32px;background-image:repeating-linear-gradient(transparent 0 31px,#b5a67f 31px 32px);background-position:0 36px;transform:rotate(-1.2deg)}
+blockquote p+p{margin-top:32px}
+.letter .say p{margin-top:20px;max-width:58ch}
+
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.shots img:first-child{grid-column:1/-1}
+
+.snow{background:var(--snow);color:var(--ink)}
+.snow :focus-visible{outline-color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px)}
+ol{margin:28px 0 0;padding:0 0 0 1.3em}
+li{padding-left:8px;margin-bottom:14px}
+.note{margin-top:24px;border-top:1px solid #7f8cb8;padding-top:20px}
+
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin:36px 0 0}
+dt{font-size:26px;color:var(--ember);line-height:1.2}
+dd{margin:4px 0 0}
+.pc{margin-top:48px;max-width:70ch}
+
+footer{background:#000;padding:48px max(5vw,16px);font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:28px 64px;justify-content:space-between;align-items:center}
+footer p{max-width:64ch}
+
+@media(max-width:760px){
+ .hero{display:block;min-height:0;padding:0 0 44px;background:var(--night)}
+ .hero::before{content:"";display:block;aspect-ratio:1000/900;background:linear-gradient(transparent 72%,var(--night)),url(img/hero-phone.jpg) center/cover}
+ .hero div{padding:0 16px;max-width:none}
+ .hero p{margin:14px 0 26px}
+ .get{display:block;text-align:center}
+ .letter,.two{grid-template-columns:minmax(0,1fr)}
+ .shots{grid-template-columns:minmax(0,1fr)}
+ dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div>
+  <h1>Последняя зима</h1>
+  <p>Новогодний хоррор для одного, двоих или троих. В доме будете только вы.</p>
+  <a class="get" href="#" download>Скачать для Windows</a>
+  <small>Бесплатно, 426 МБ, архив ZIP</small>
+ </div>
+</header>
+
+<main>
+<section class="band">
+ <div class="in letter">
+  <blockquote>
+   <p>Тёма, приезжай на Новый год. Возьми с собой друзей, ровно двоих. Стол накроем на четверых. Когда войдёте, не запирайте дверь.</p>
+   <p>Мама</p>
+  </blockquote>
+  <div class="say">
+   <h2>Письмо пришло на бумаге</h2>
+   <p>31 декабря. Телефон родителей молчит уже две недели, а дорогу к дому перегородило упавшее дерево. Артём, Лена и Макс доходят пешком.</p>
+   <p>В доме никого. Можно зажечь камин, нарядить ёлку и подождать. Только вот кто написал письмо?</p>
+  </div>
+ </div>
+</section>
+
+<section class="shots" aria-label="Кадры из игры">
+ <img src="img/house.jpg" width="1280" height="500" alt="Красный дом за забором ночью, на крыльце горит свет, во дворе снеговик">
+ <img src="img/living.jpg" width="1280" height="500" loading="lazy" alt="Гостиная с ёлкой, камином и красными обоями">
+ <img src="img/road.jpg" width="1280" height="500" loading="lazy" alt="Красная машина едет по заснеженной лесной дороге">
+ <img src="img/table.jpg" width="1280" height="500" loading="lazy" alt="Стол с красной скатертью, накрытый на четверых">
+ <img src="img/prints.jpg" width="1280" height="500" loading="lazy" alt="Цепочка следов на снегу ведёт к дому">
+</section>
+
+<section class="band snow">
+ <div class="in two">
+  <div>
+   <h2>Как запустить</h2>
+   <ol>
+    <li>Скачай архив на компьютер.</li>
+    <li>Нажми на него правой кнопкой и выбери «Извлечь всё». Прямо из архива игра не запустится.</li>
+    <li>Открой папку The Last New Year и запусти файл The Last New Year.exe.</li>
+   </ol>
+   <p class="note">Windows может показать синее окно «Система Windows защитила ваш компьютер»: у игры нет платной цифровой подписи. Если архив скачан с этой страницы, нажми «Подробнее», затем «Выполнить в любом случае».</p>
+  </div>
+  <div>
+   <h2>Как играть с друзьями</h2>
+   <ol>
+    <li>Один выбирает «Сетевая игра», «Создать комнату», связь «Интернет».</li>
+    <li>В углу экрана появится код комнаты. Отправь его друзьям.</li>
+    <li>Друзья выбирают «Сетевая игра», «Войти в комнату» и вводят код.</li>
+   </ol>
+   <p class="note">Всего до трёх игроков. У всех должна быть одна и та же версия игры, поэтому скачивайте её отсюда.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Управление</h2>
+  <dl>
+   <div><dt>WASD</dt><dd>Ходьба</dd></div>
+   <div><dt>Shift</dt><dd>Бег</dd></div>
+   <div><dt>Ctrl</dt><dd>Присесть</dd></div>
+   <div><dt>Пробел</dt><dd>Прыжок</dd></div>
+   <div><dt>E</dt><dd>Действие</dd></div>
+   <div><dt>F</dt><dd>Фонарь</dd></div>
+   <div><dt>Tab</dt><dd>Список дел</dd></div>
+   <div><dt>Мышь</dt><dd>Осмотреться</dd></div>
+  </dl>
+  <p class="pc">Нужен компьютер с 64-битной Windows и около 1,2 ГБ места: 426 МБ на архив и 760 МБ на игру. Если тормозит, выбери в настройках графику «Экономная». Языки: русский, английский, немецкий. В игре есть резкие пугающие моменты, лучше в наушниках.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="in">
+  <p>Музыка на радио: «Merry Christmas», Shane Ivers, silvermansound.com, CC BY 4.0. Модели и текстуры: Poly Haven, OpenGameArt, Microsoft Rocketbox. Шрифт Spectral: Production Type. Остальные авторы указаны в меню игры.</p>
+  <a class="get" href="#" download>Скачать игру</a>
+ </div>
+</footer>
+
+<script>
+{
+ // Адрес архива. На GitHub Pages он находится сам: файл из последнего релиза этого же репозитория.
+ // Если архив лежит в другом месте, впиши сюда полную ссылку.
+ const LINK = '';
+ const FILE = 'The-Last-New-Year.zip';
+ const user = location.hostname.match(/^(.+)\.github\.io$/);
+ const repo = location.pathname.split('/')[1] || location.hostname;
+ const url = LINK || (user ? `https://github.com/${user[1]}/${repo}/releases/latest/download/${FILE}` : `../Build/${FILE}`);
+ for (const a of document.querySelectorAll('.get')) a.href = url;
+}
+</script>
+</body>
+</html>
