@@ -28,21 +28,64 @@ a{color:inherit}
 .band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
 .in{max-width:1240px;margin:auto}
 
-.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;padding:48px max(5vw,16px);background:var(--night) url(img/hero.jpg) 70% center/cover}
-.hero div{max-width:420px}
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;padding:48px max(5vw,16px);overflow:hidden;--x:68%;--y:38%}
+.hero .pic{position:absolute;inset:0;background:url(img/hero.jpg) 70% center/cover}
+.hero .pic.dim{filter:brightness(.34) saturate(.7)}
+.hero .pic.lit{-webkit-mask:radial-gradient(circle 300px at var(--x) var(--y),#000 35%,transparent);mask:radial-gradient(circle 300px at var(--x) var(--y),#000 35%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07090de0,#07090d80 34%,transparent 58%);pointer-events:none}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .say{position:relative;z-index:1;max-width:440px}
 h1{font-size:clamp(44px,5.2vw,68px)}
 .hero p{margin:20px 0 32px;font-size:20px}
+.get,button{font:inherit;cursor:pointer;border:0}
 .get{display:inline-block;background:var(--ember);color:#1d0f04;text-decoration:none;font-size:22px;font-weight:500;line-height:1.2;padding:17px 30px}
 .get:hover{background:var(--ivory)}
 .hero small{display:block;margin-top:14px;font-size:16px}
+
+.film video{display:block;width:100%;aspect-ratio:16/9;background:#000;margin-top:32px}
+.film p{margin-top:14px}
+
+.play{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:28px;margin-top:32px;align-items:start}
+.room{position:relative;overflow:hidden;aspect-ratio:16/9;background:#000}
+.room img{height:100%;object-fit:cover}
+.room.on img{filter:grayscale(1) brightness(2.5) sepia(1) hue-rotate(62deg) saturate(2.6)}
+.room.on::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0003 3px 4px)}
+.room .rec{position:absolute;left:4%;top:5%;font-size:18px;color:#c9ffd2;visibility:hidden}
+.room .rec::before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;background:#e5261b}
+.room.on .rec{visibility:visible}
+.digit{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));background:none;color:#b9ffc6;opacity:.6;font-size:clamp(30px,5vw,60px);line-height:1;padding:12px 16px;visibility:hidden}
+.room.on .digit{visibility:visible}
+.digit:hover{opacity:1}
+.digit.seen{color:#fff;opacity:1}
+.room .who{position:absolute;inset:0;visibility:hidden}
+.room .who.here{visibility:visible;animation:near .5s ease-in both}
+@keyframes near{from{transform:scale(.5)}60%{transform:scale(1.25) rotate(-2deg)}to{transform:scale(1.5)}}
+.panel{background:#24262a;padding:20px}
+.panel output{display:block;background:#04100a;color:#59f58a;font-size:34px;line-height:1.2;letter-spacing:.35em;text-align:center;padding:12px 0 12px .35em}
+.panel output.bad{color:#ff5b45}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.keys button{background:#3b3e44;color:var(--ivory);font-size:24px;line-height:1;padding:15px 0}
+.keys button:hover{background:#565a62}
+.cam{display:block;width:100%;background:#c9ffd2;color:#04200b;font-size:20px;line-height:1.2;padding:14px 12px;margin-bottom:14px}
+.cam:hover{background:#fff}
+.tale{margin-top:18px;min-height:3.2em}
 
 .letter{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
 blockquote{margin:0;background:#cfc09a;color:#1c150c;padding:36px 32px 44px;font-style:italic;font-size:22px;line-height:32px;background-image:repeating-linear-gradient(transparent 0 31px,#b5a67f 31px 32px);background-position:0 36px;transform:rotate(-1.2deg)}
 blockquote p+p{margin-top:32px}
 .letter .say p{margin-top:20px;max-width:58ch}
 
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-.shots img:first-child{grid-column:1/-1}
+.shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.shots button{padding:0;background:#000;grid-column:span 2;overflow:hidden}
+.shots button:nth-child(-n+2){grid-column:span 3}
+.shots img{transition:transform .5s}
+.shots button:hover img{transform:scale(1.04)}
+dialog{border:0;padding:0;margin:auto;width:min(96vw,1280px);max-width:none;background:#000;color:var(--ivory)}
+dialog::backdrop{background:#000000d9}
+dialog nav{display:flex;gap:4px;align-items:center;justify-content:space-between;padding:6px 8px 6px 18px}
+dialog nav span{flex:1}
+dialog nav button{background:none;color:var(--ivory);padding:10px 16px}
+dialog nav button:hover{color:var(--ember)}
 
 .snow{background:var(--snow);color:var(--ink)}
 .snow :focus-visible{outline-color:var(--ink)}
@@ -56,35 +99,56 @@ dt{font-size:26px;color:var(--ember);line-height:1.2}
 dd{margin:4px 0 0}
 .pc{margin-top:48px;max-width:70ch}
 
+details{border-top:1px solid #3a3f4c;padding:18px 0}
+details:last-of-type{border-bottom:1px solid #3a3f4c}
+summary{cursor:pointer;font-size:22px;line-height:1.3}
+summary:hover{color:var(--ember)}
+details p{margin-top:12px;max-width:68ch}
+.ask{margin-top:32px}
+
 footer{background:#000;padding:48px max(5vw,16px);font-size:16px}
 footer .in{display:flex;flex-wrap:wrap;gap:28px 64px;justify-content:space-between;align-items:center}
 footer p{max-width:64ch}
 
 @media(max-width:760px){
- .hero{display:block;min-height:0;padding:0 0 44px;background:var(--night)}
- .hero::before{content:"";display:block;aspect-ratio:1000/900;background:linear-gradient(transparent 72%,var(--night)),url(img/hero-phone.jpg) center/cover}
- .hero div{padding:0 16px;max-width:none}
+ .hero{display:block;min-height:0;padding:0 0 44px;--y:46%}
+ .hero .pic{bottom:auto;height:0;padding-bottom:104%;background:url(img/hero-phone.jpg) center/cover}
+ .hero .pic.lit{-webkit-mask:radial-gradient(circle 150px at var(--x) var(--y),#000 35%,transparent);mask:radial-gradient(circle 150px at var(--x) var(--y),#000 35%,transparent)}
+ .hero::after{background:linear-gradient(transparent,var(--night));inset:0 0 auto;height:0;padding-bottom:104%}
+ .hero .say{padding:88vw 16px 0;max-width:none}
  .hero p{margin:14px 0 26px}
  .get{display:block;text-align:center}
  .letter,.two{grid-template-columns:minmax(0,1fr)}
- .shots{grid-template-columns:minmax(0,1fr)}
+ .play{grid-template-columns:minmax(0,1fr)}
+ .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shots button,.shots button:nth-child(-n+2){grid-column:span 1}
+ .shots button:first-child,.shots button:last-child:nth-child(even){grid-column:1/-1}
  dl{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.room .who.here{animation:none}.shots img{transition:none}}
 </style>
 </head>
 <body>
 
-<header class="hero">
- <div>
+<header class="hero" id="hero">
+ <div class="pic dim"></div><div class="pic lit"></div><canvas id="snow" aria-hidden="true"></canvas>
+ <div class="say">
   <h1>Последняя зима</h1>
-  <p>Новогодний хоррор для одного, двоих или троих. Большая версия 2.0.</p>
+  <p>Новогодний хоррор для одного, двоих или троих. Версия 2.1: свет гаснет и больше не включается.</p>
   <a class="get" href="#" download>Скачать для Windows</a>
-  <small>Бесплатно, 585 МБ, архив ZIP</small>
+  <small>Бесплатно, 741 МБ, архив ZIP</small>
  </div>
 </header>
 
 <main>
+<section class="band film">
+ <div class="in">
+  <h2>Трейлер</h2>
+  <video controls playsinline preload="none" poster="img/hall.jpg" src="trailer.mp4"></video>
+  <p>Одна минута, снято прямо в игре. Есть громкие и резкие моменты.</p>
+ </div>
+</section>
+
 <section class="band">
  <div class="in letter">
   <blockquote>
@@ -99,29 +163,50 @@ footer p{max-width:64ch}
  </div>
 </section>
 
-<section class="shots" aria-label="Кадры из игры">
- <img src="img/house.jpg" width="1280" height="500" alt="Большой красный дом за забором ночью, на крыльце горит свет, во дворе снеговик">
- <img src="img/living.jpg" width="1280" height="500" loading="lazy" alt="Гостиная с ёлкой, камином и красными обоями">
- <img src="img/road.jpg" width="1280" height="500" loading="lazy" alt="Машина едет ночью по заснеженной лесной дороге">
- <img src="img/table.jpg" width="1280" height="500" loading="lazy" alt="Накрытый стол в тёмной столовой, стул сам поднялся в воздух">
- <img src="img/prints.jpg" width="1280" height="500" loading="lazy" alt="Цепочка следов на снегу ведёт к дому">
+<section class="band" id="cellar">
+ <div class="in">
+  <h2>Открой подвал</h2>
+  <p class="tale" id="tale" aria-live="polite">Код от двери спрятан в этой комнате. Без папиной камеры его не увидеть. Осторожно, здесь тоже пугают.</p>
+  <div class="play">
+   <div class="room" id="room"><img src="img/room.jpg" width="1280" height="720" alt="Тёмная гостиная с креслом"><span class="rec">REC</span><img class="who" src="img/face.jpg" width="1280" height="720" alt=""></div>
+   <div class="panel">
+    <button class="cam" id="cam" aria-pressed="false">Включить камеру</button>
+    <output id="code">····</output>
+    <div class="keys" id="keys"></div>
+   </div>
+  </div>
+ </div>
 </section>
+
+<section class="shots" id="shots" aria-label="Кадры из игры">
+ <button><img src="img/house.jpg" width="1280" height="720" loading="lazy" alt="Большой красный дом ночью, у дорожки горят фонари, рядом снеговик"></button>
+ <button><img src="img/living.jpg" width="1280" height="720" loading="lazy" alt="Гостиная с ёлкой, камином и носками на полке"></button>
+ <button><img src="img/car.jpg" width="1280" height="720" loading="lazy" alt="Зелёный внедорожник едет по ночному лесу"></button>
+ <button><img src="img/drive.jpg" width="1280" height="720" loading="lazy" alt="Вид из машины на заснеженную дорогу"></button>
+ <button><img src="img/table.jpg" width="1280" height="720" loading="lazy" alt="Стулья и тарелки поднялись в воздух над праздничным столом"></button>
+ <button><img src="img/stag.jpg" width="1280" height="720" loading="lazy" alt="Странный олень стоит у окон дома"></button>
+ <button><img src="img/film.jpg" width="1280" height="720" loading="lazy" alt="Цифра на кафеле, видимая только через ночную камеру"></button>
+ <button><img src="img/hall.jpg" width="1280" height="720" loading="lazy" alt="Гость с рогами стоит в конце тёмной прихожей"></button>
+</section>
+<dialog id="view" aria-label="Кадр из игры"><img id="big" alt=""><nav><span id="count"></span><button id="prev">Назад</button><button id="next">Дальше</button><button id="shut">Закрыть</button></nav></dialog>
 
 <section class="band">
  <div class="in">
-  <h2>Что нового в версии 2.0</h2>
+  <h2>Что нового в версии 2.1</h2>
   <div class="two">
    <ul>
-    <li>Дом в несколько раз больше, с новыми комнатами на обоих этажах.</li>
-    <li>В подвал ведут настоящая дверь и лестница, внизу целый лабиринт комнат.</li>
-    <li>Новая история и новые дела: ёлка из леса, снеговик, фонари, гирлянды, уборка и праздничный ужин.</li>
-    <li>Деревня выросла: больше домов, дворов и ёлок.</li>
+    <li>Щиток сгорает, и света больше не будет. Остаются фонарь и папина камера с ночным видом.</li>
+    <li>Дверь в подвал заперта на кодовый замок. Цифры спрятаны по дому.</li>
+<li>Артём говорит новым голосом, а крики и рык Гостя заменены.</li>
+<li>Своя музыка: закинь песню в папку и включи её прямо в меню.</li>
+    <li>Новые скримеры: Гость подходит с каждой вспышкой, двери хлопают по всему дому, а снеговик заходит внутрь.</li>
+    <li>Крики, дыхание и бытовые звуки записаны вживую.</li>
    </ul>
    <ul>
-    <li>Много новых скримеров.</li>
-    <li>Новый голос Артёма, новая музыка и звук шагов по снегу.</li>
-    <li>Предметы и двери больше нельзя трогать сквозь стены.</li>
-    <li>Друзья в сетевой игре ходят плавно.</li>
+    <li>Полки и пустые комнаты заполнены, венки стали гуще, двери и мебель исправлены.</li>
+    <li>У машины новая краска, колёса и приборы.</li>
+    <li>Новые заставка, загрузка и главное меню.</li>
+    <li>Вечер сохраняется сам, есть одиннадцать достижений.</li>
    </ul>
   </div>
  </div>
@@ -145,7 +230,7 @@ footer p{max-width:64ch}
     <li>В углу экрана появится код комнаты. Отправь его друзьям.</li>
     <li>Друзья выбирают «Сетевая игра», «Войти в комнату» и вводят код.</li>
    </ol>
-   <p class="note">Всего до трёх игроков. У всех должна быть версия 2.0: старая с новой не соединится.</p>
+   <p class="note">Всего до трёх игроков. У всех должна быть версия 2.1: старая с новой не соединится.</p>
   </div>
  </div>
 </section>
@@ -160,17 +245,30 @@ footer p{max-width:64ch}
    <div><dt>Пробел</dt><dd>Прыжок</dd></div>
    <div><dt>E</dt><dd>Действие</dd></div>
    <div><dt>F</dt><dd>Фонарь</dd></div>
+   <div><dt>N</dt><dd>Ночная камера</dd></div>
    <div><dt>Tab</dt><dd>Список дел</dd></div>
-   <div><dt>Мышь</dt><dd>Осмотреться</dd></div>
+   <div><dt>Esc</dt><dd>Пауза</dd></div>
   </dl>
-  <p class="pc">Нужен компьютер с 64-битной Windows и около 1,7 ГБ места: 585 МБ на архив и чуть больше 1 ГБ на игру. Если тормозит, выбери в настройках графику «Экономная». Языки: русский, английский, немецкий. В игре есть резкие пугающие моменты, лучше в наушниках.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2>Частые вопросы</h2>
+  <div class="ask">
+   <details><summary>Пойдёт ли на моём компьютере?</summary><p>Нужен компьютер с 64-битной Windows и около 1,8 ГБ места: 741 МБ на архив и чуть больше 1 ГБ на игру. Если тормозит, выбери в настройках графику «Экономная».</p></details>
+   <details><summary>Можно ли играть одному?</summary><p>Да, вся история проходится в одиночку. Вечер сохраняется сам, и его можно продолжить из главного меню.</p></details>
+   <details><summary>Как добавить свою музыку?</summary><p>Открой в меню игры раздел «Музыка» и нажми «Открыть папку». Закинь туда скачанные песни и выбери любую из списка. Переименовывать ничего не нужно, формат подойдёт почти любой: mp3, m4a, ogg, wav, flac, mp4.</p></details>
+   <details><summary>Где искать код от подвала?</summary><p>Сначала найди папину камеру в спальне родителей. Включи её клавишей N и осмотри стены в разных комнатах. Точки под цифрой показывают её место в коде.</p></details>
+   <details><summary>На каких языках игра?</summary><p>Русский, английский и немецкий. Язык меняется в главном меню справа вверху.</p></details>
+  </div>
  </div>
 </section>
 </main>
 
 <footer>
  <div class="in">
-  <p>Музыка: Shane Ivers, silvermansound.com, CC BY 4.0. Модели и текстуры: Poly Haven, OpenGameArt, Microsoft Rocketbox. Шрифт Spectral: Production Type. Остальные авторы указаны в меню игры.</p>
+  <p>Музыка: Shane Ivers, silvermansound.com, CC BY 4.0. Звуки: OpenGameArt и Kenney, CC0. Картины: The Metropolitan Museum of Art. Модели и текстуры: Poly Haven, OpenGameArt, Microsoft Rocketbox. Шрифт Spectral: Production Type. Остальные авторы указаны в меню игры.</p>
   <a class="get" href="#" download>Скачать игру</a>
  </div>
 </footer>
@@ -185,6 +283,47 @@ footer p{max-width:64ch}
  const repo = location.pathname.split('/')[1] || location.hostname;
  const url = LINK || (user ? `https://github.com/${user[1]}/${repo}/releases/latest/download/${FILE}` : `../Build/${FILE}`);
  for (const a of document.querySelectorAll('.get')) a.href = url;
+}
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+{ // фонарь на первой картинке
+ const hero = $('hero');
+ hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); hero.style.setProperty('--x', e.clientX - b.left + 'px'); hero.style.setProperty('--y', e.clientY - b.top + 'px'); });
+}
+{ // снег
+ const c = $('snow'), g = c.getContext('2d'); let w, h, seen = true, last = 0;
+ const f = Array.from({length: 110}, () => ({x: Math.random(), y: Math.random(), s: .6 + Math.random() * 2, v: .02 + Math.random() * .05}));
+ const size = () => { w = c.width = c.clientWidth; h = c.height = c.clientHeight; if (calm) draw(0); };
+ const draw = d => { g.clearRect(0, 0, w, h); g.fillStyle = '#dfe8ffb0'; for (const p of f) { p.y += p.v * d; p.x += Math.sin(p.y * 9 + p.s * 5) * .0004; if (p.y > 1) { p.y = 0; p.x = Math.random(); } g.beginPath(); g.arc(p.x * w, p.y * h, p.s, 0, 7); g.fill(); } };
+ const go = t => { if (!seen) return; draw(Math.min(.05, (t - last) / 1000)); last = t; requestAnimationFrame(go); };
+ addEventListener('resize', size); size();
+ if (!calm) new IntersectionObserver(e => { const was = seen && last; seen = e[0].isIntersecting; if (seen && (!was || e.length)) { last = performance.now(); requestAnimationFrame(go); } }).observe(c);
+}
+{ // подвал
+ const room = $('room'), code = $('code'), tale = $('tale'), cam = $('cam'); let typed = '', found = 0, busy = false, open = false;
+ const places = [[9, 74], [50, 21], [73, 43], [88, 79]].sort(() => Math.random() - .5), right = places.map(() => Math.floor(Math.random() * 10));
+ const show = () => { code.textContent = typed.padEnd(4, '·'); };
+ places.forEach(([x, y], i) => {
+  const b = document.createElement('button'); b.className = 'digit'; b.style.left = x + '%'; b.style.top = y + '%'; b.style.setProperty('--r', (i * 9 - 13) + 'deg'); b.textContent = right[i]; b.setAttribute('aria-label', `Цифра ${right[i]}, место ${i + 1}`);
+  b.onclick = () => { if (!b.classList.contains('seen')) { b.classList.add('seen'); found++; } tale.textContent = found < 4 ? `Цифра ${right[i]} стоит на месте ${i + 1}. Найдено ${found} из 4.` : `Код: ${right.join(' ')}. Набери его на замке.`; };
+  room.append(b);
+ });
+ cam.onclick = () => { const on = room.classList.toggle('on'); cam.textContent = on ? 'Выключить камеру' : 'Включить камеру'; cam.setAttribute('aria-pressed', on); if (on && !found) tale.textContent = 'Вот они. Нажимай на цифры, чтобы узнать их место в коде.'; };
+ const scare = () => { const who = room.querySelector('.who'); room.classList.remove('on'); cam.textContent = 'Включить камеру'; cam.setAttribute('aria-pressed', false); who.classList.add('here'); setTimeout(() => who.classList.remove('here'), 1100); };
+ const press = k => {
+  if (busy || open) return; if (k === 'C') typed = ''; else if (k === '←') typed = typed.slice(0, -1); else if (typed.length < 4) typed += k; show(); if (typed.length < 4) return;
+  busy = true; const ok = typed === right.join(''); code.classList.toggle('bad', !ok);
+  setTimeout(() => { busy = false; if (ok) { open = true; scare(); tale.textContent = 'Дверь открылась. Он стоял прямо за ней. Дальше только в игре.'; } else { typed = ''; code.classList.remove('bad'); show(); tale.textContent = 'Не тот код. Наверху скрипнула половица.'; } }, 600);
+ };
+ for (const k of ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '←']) { const b = document.createElement('button'); b.textContent = k; if (k === 'C') b.setAttribute('aria-label', 'Стереть всё'); if (k === '←') b.setAttribute('aria-label', 'Стереть цифру'); b.onclick = () => press(k); $('keys').append(b); }
+}
+{ // просмотр кадров
+ const all = [...$('shots').querySelectorAll('img')], view = $('view'); let at = 0;
+ const show = i => { at = (i + all.length) % all.length; $('big').src = all[at].src; $('big').alt = all[at].alt; $('count').textContent = `${at + 1} из ${all.length}`; };
+ all.forEach((m, i) => m.parentNode.onclick = () => { show(i); view.showModal(); });
+ $('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1); $('shut').onclick = () => view.close();
+ view.onclick = e => { if (e.target === view) view.close(); }; view.onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
 }
 </script>
 </body>
